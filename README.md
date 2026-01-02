@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VisionAI - AI-Powered Eyewear E-commerce
+
+VisionAI is a Next.js-based e-commerce platform featuring a real-time **AI Virtual Try-On** experience for eyewear. It uses facial recognition to overlay 3D models of glasses onto the user's face via the webcam.
+
+![VisionAI Demo](/placeholder-demo.png)
+
+## Features
+
+-   **🛍️ E-commerce Core**: Browsing, Cart Management (Zustand), and Checkout.
+-   **👓 AI Virtual Try-On**: Real-time face tracking using `face-api.js` and 3D rendering with `@react-three/fiber`.
+-   **🔒 Authentication**: Admin login protected by `next-auth` (Auth.js).
+-   **🛠️ Admin Dashboard**: Manage products (CRUD) via a protected dashboard.
+-   **💳 Payments**: Razorpay Integration for checkout.
+-   **📱 Responsive**: Mobile-first design using Tailwind CSS & Shadcn/UI.
+
+## Tech Stack
+
+-   **Framework**: Next.js 15 (App Router)
+-   **Language**: TypeScript
+-   **Styling**: Tailwind CSS, Shadcn/UI
+-   **3D & AI**: React Three Fiber, Three.js, face-api.js
+-   **Database**: MongoDB (Mongoose)
+-   **State**: Zustand
 
 ## Getting Started
 
-First, run the development server:
+### 1. Prerequisites
+
+-   Node.js 18+
+-   MongoDB (Local or Atlas)
+-   Razorpay Account (for testing payments)
+
+### 2. Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/yourusername/vision-ai.git
+cd vision-ai
+
+# Install dependencies
+npm install
+```
+
+### 3. Environment Setup
+
+Create a `.env.local` file in the root directory:
+
+```bash
+# MongoDB Connection
+MONGODB_URI=mongodb://localhost:27017/vision-ai-ecommerce
+
+# Razorpay (Test Credentials)
+NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+
+# Auth
+AUTH_SECRET=your_random_secret_string
+```
+
+### 4. Seed Database & Download Models
+
+We need to download the AI models and populate the database with sample products.
+
+```bash
+# Download Face Tracking Models
+node scripts/download-models.js
+
+# Seed Database
+node scripts/seed.js
+```
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Virtual Try-On Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  Navigate to a Product Page (e.g., `Classic Wayfarer Glasses`).
+2.  Click the **"Virtual Try-On"** button.
+3.  Allow Camera Permission.
+4.  The app will load AI models and track your face to overlay the glasses.
 
-## Learn More
+## Admin Access
 
-To learn more about Next.js, take a look at the following resources:
+-   **Login URL**: `/login`
+-   **Default Admin Credentials**:
+    -   Email: `admin@visionai.com`
+    -   Password: `admin123`
+-   **Dashboard**: `/admin` (Manage Products)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+├── app/                  # Next.js App Router (Pages & API)
+│   ├── admin/            # Admin Dashboard
+│   ├── api/              # Backend API Routes
+│   ├── product/[id]/     # Product Details Page
+│   └── cart/             # Shopping Cart
+├── components/
+│   ├── features/try-on/  # Virtual Try-On Logic (VirtualTryOn.tsx)
+│   └── ui/               # Reusable UI Components
+├── lib/                  # Utilities (DB, Face Tracking)
+├── server/               # Server Actions & Models
+└── store/                # Global State (Zustand)
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
