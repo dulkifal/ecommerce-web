@@ -12,6 +12,7 @@ export default function AddToCartButton({ product }: { product: any }) {
             id: product._id,
             name: product.name,
             price: product.price,
+            image: product.images?.[0] || '',
             quantity: 1
         })
         alert('Added to cart!')

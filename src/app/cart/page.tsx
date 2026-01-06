@@ -111,9 +111,17 @@ export default function CartPage() {
                 <div className="lg:col-span-2 space-y-4">
                     {items.map((item) => (
                         <Card key={item.id} className="p-4 flex items-center gap-4">
-                            <div className="bg-muted h-24 w-24 rounded-md flex items-center justify-center">
-                                {/* Placeholder since we don't have separate image in CartItem interface yet */}
-                                <ShoppingBag className="h-8 w-8 text-muted-foreground" />
+                            <div className="bg-muted h-24 w-24 rounded-md flex items-center justify-center relative overflow-hidden">
+                                {item.image ? (
+                                    <Image
+                                        src={item.image}
+                                        alt={item.name}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                ) : (
+                                    <ShoppingBag className="h-8 w-8 text-muted-foreground" />
+                                )}
                             </div>
                             <div className="flex-1">
                                 <h3 className="font-semibold">{item.name}</h3>
